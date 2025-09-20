@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bexygp0efcad2"]
+
+[ext_resource type="Script" uid="uid://ccwxvdspupltp" path="res://Scripts/file_button.gd" id="1_c12g3"]
+
+[node name="FileButton" type="Button"]
+custom_minimum_size = Vector2(0, 35)
+theme_type_variation = &"TextButton"
+text = "+ New"
+script = ExtResource("1_c12g3")

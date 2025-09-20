@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3 uid="uid://doox3854t2eoq"]
+
+[ext_resource type="StyleBox" uid="uid://b7a50xbsynm1p" path="res://Assets/Resources/CommonMenuUnfocusedStyleBox.tres" id="1_ylk3s"]
+[ext_resource type="Script" uid="uid://bu01e52m33d84" path="res://Scripts/common_menu.gd" id="2_8q18l"]
+[ext_resource type="Texture2D" uid="uid://c5klos3jcofqs" path="res://Assets/Icons/Search.png" id="3_y8u7e"]
+[ext_resource type="Texture2D" uid="uid://boimdrn75vt08" path="res://Assets/Icons/X.png" id="4_tqjwb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jk7fu"]
+texture = ExtResource("3_y8u7e")
+
+[node name="CommonMenu" type="PanelContainer" groups=["Common Menus"]]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -250.0
+offset_right = 400.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("1_ylk3s")
+script = ExtResource("2_8q18l")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderPanel"
+
+[node name="HeaderBar" type="HBoxContainer" parent="VBoxContainer/PanelContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+alignment = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/PanelContainer/HeaderBar"]
+custom_minimum_size = Vector2(35, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jk7fu")
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/PanelContainer/HeaderBar"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+mouse_filter = 1
+placeholder_text = "Search..."
+clear_button_enabled = true
+
+[node name="Exit" type="Button" parent="VBoxContainer/PanelContainer/HeaderBar"]
+custom_minimum_size = Vector2(35, 0)
+layout_mode = 2
+icon = ExtResource("4_tqjwb")
+icon_alignment = 1
+expand_icon = true
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+drag_to_rearrange_enabled = true
+
+[connection signal="text_changed" from="VBoxContainer/PanelContainer/HeaderBar/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="pressed" from="VBoxContainer/PanelContainer/HeaderBar/Exit" to="." method="_on_exit_pressed"]

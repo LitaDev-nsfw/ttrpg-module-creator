@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3 uid="uid://j0h0awjyl5no"]
+
+[ext_resource type="Theme" uid="uid://b6aawj50rv877" path="res://Assets/Resources/UI_theme.tres" id="1_bo1nx"]
+[ext_resource type="Script" uid="uid://cvojtd1ywbdvu" path="res://Scripts/main_menu.gd" id="2_8gbba"]
+[ext_resource type="Script" uid="uid://bjxrhoa7ttwxr" path="res://Scripts/main.gd" id="2_jjvhh"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bo1nx")
+script = ExtResource("2_jjvhh")
+
+[node name="MainMenu" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BackgroundPanel"
+script = ExtResource("2_8gbba")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu"]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="SavedModules" type="VBoxContainer" parent="MainMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Buttons" type="HBoxContainer" parent="MainMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="New" type="Button" parent="MainMenu/VBoxContainer/Buttons"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "New"
+
+[node name="Load" type="Button" parent="MainMenu/VBoxContainer/Buttons"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Load"
+
+[node name="Delete" type="Button" parent="MainMenu/VBoxContainer/Buttons"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Delete"
+
+[node name="ConfirmDelete" type="Button" parent="MainMenu/VBoxContainer/Buttons"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Confirm"
+
+[connection signal="pressed" from="MainMenu/VBoxContainer/Buttons/New" to="MainMenu" method="_on_new_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Buttons/Load" to="MainMenu" method="_on_load_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Buttons/Delete" to="MainMenu" method="_on_delete_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Buttons/ConfirmDelete" to="MainMenu" method="_on_confirm_delete_pressed"]

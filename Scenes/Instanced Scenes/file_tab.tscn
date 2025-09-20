@@ -1,0 +1,165 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2r2cn31pofpi"]
+
+[ext_resource type="Theme" uid="uid://b6aawj50rv877" path="res://Assets/Resources/UI_theme.tres" id="1_mnki1"]
+[ext_resource type="Script" uid="uid://g0dorlvb4bbh" path="res://Scripts/file_tab.gd" id="1_xxugo"]
+
+[node name="FileTab" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_mnki1")
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+script = ExtResource("1_xxugo")
+metadata/_tab_index = 0
+
+[node name="ReadModeContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ReadModeContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ReadModeContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="EditModeContainer" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EditModeContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="EditModeContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextEdit" type="TextEdit" parent="EditModeContainer/HBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+wrap_mode = 1
+caret_blink = true
+caret_draw_when_editable_disabled = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EditModeContainer/HBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="FileName" type="LineEdit" parent="EditModeContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Name"
+
+[node name="TagsLabel" type="Label" parent="EditModeContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Tags:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TagsGrid" type="GridContainer" parent="EditModeContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+columns = 3
+
+[node name="Bold" type="Button" parent="EditModeContainer/HBoxContainer/VBoxContainer/TagsGrid"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Bold"
+
+[node name="Italic" type="Button" parent="EditModeContainer/HBoxContainer/VBoxContainer/TagsGrid"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Italic"
+
+[node name="Underline" type="Button" parent="EditModeContainer/HBoxContainer/VBoxContainer/TagsGrid"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Lined"
+
+[node name="Left" type="Button" parent="EditModeContainer/HBoxContainer/VBoxContainer/TagsGrid"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Left"
+
+[node name="Center" type="Button" parent="EditModeContainer/HBoxContainer/VBoxContainer/TagsGrid"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Center"
+
+[node name="Right" type="Button" parent="EditModeContainer/HBoxContainer/VBoxContainer/TagsGrid"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Right"
+
+[node name="Color" type="Button" parent="EditModeContainer/HBoxContainer/VBoxContainer/TagsGrid"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Color"
+
+[node name="CategoriesLabel" type="Label" parent="EditModeContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Categories"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CategoriesGrid" type="GridContainer" parent="EditModeContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+columns = 2
+
+[node name="EventsCheckBox" type="CheckBox" parent="EditModeContainer/HBoxContainer/VBoxContainer/CategoriesGrid"]
+layout_mode = 2
+text = "Events"
+
+[node name="LocalesCheckBox" type="CheckBox" parent="EditModeContainer/HBoxContainer/VBoxContainer/CategoriesGrid"]
+layout_mode = 2
+text = "Locales"
+
+[node name="PeopleCheckBox" type="CheckBox" parent="EditModeContainer/HBoxContainer/VBoxContainer/CategoriesGrid"]
+layout_mode = 2
+text = "People"
+
+[node name="ItemsCheckBox" type="CheckBox" parent="EditModeContainer/HBoxContainer/VBoxContainer/CategoriesGrid"]
+layout_mode = 2
+text = "Items"
+
+[node name="SpellsCheckBox" type="CheckBox" parent="EditModeContainer/HBoxContainer/VBoxContainer/CategoriesGrid"]
+layout_mode = 2
+text = "Spells"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EditModeContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="LinkButton" type="Button" parent="EditModeContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"TextButton"
+text = "Link"
+
+[node name="LinkSearch" type="LineEdit" parent="EditModeContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Search..."
+
+[node name="LinkSearchDropMenu" type="VBoxContainer" parent="EditModeContainer/HBoxContainer/VBoxContainer/HBoxContainer/LinkSearch"]
+layout_mode = 0
+offset_top = 31.0
+offset_right = 40.0
+offset_bottom = 71.0
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="meta_clicked" from="ReadModeContainer/ScrollContainer/RichTextLabel" to="." method="_on_rich_text_label_meta_clicked"]
+[connection signal="meta_hover_ended" from="ReadModeContainer/ScrollContainer/RichTextLabel" to="." method="_on_rich_text_label_meta_hover_ended"]
+[connection signal="meta_hover_started" from="ReadModeContainer/ScrollContainer/RichTextLabel" to="." method="_on_rich_text_label_meta_hover_started"]
+[connection signal="text_changed" from="EditModeContainer/HBoxContainer/ScrollContainer/TextEdit" to="." method="_on_text_edit_text_changed"]
+[connection signal="text_changed" from="EditModeContainer/HBoxContainer/VBoxContainer/FileName" to="." method="_on_file_name_text_changed"]
+[connection signal="pressed" from="EditModeContainer/HBoxContainer/VBoxContainer/HBoxContainer/LinkButton" to="." method="_on_link_button_pressed"]
+[connection signal="text_changed" from="EditModeContainer/HBoxContainer/VBoxContainer/HBoxContainer/LinkSearch" to="." method="_on_link_search_text_changed"]

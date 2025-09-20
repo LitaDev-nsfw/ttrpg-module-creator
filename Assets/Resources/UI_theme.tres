@@ -1,0 +1,90 @@
+[gd_resource type="Theme" load_steps=15 format=3 uid="uid://b6aawj50rv877"]
+
+[ext_resource type="StyleBox" uid="uid://b7a50xbsynm1p" path="res://Assets/Resources/CommonMenuUnfocusedStyleBox.tres" id="1_3o2rq"]
+[ext_resource type="StyleBox" uid="uid://8q2elxki8okm" path="res://Assets/Resources/UIElementFocusedStyleBox.tres" id="3_d8e1t"]
+[ext_resource type="FontFile" uid="uid://nimljunfgq6n" path="res://Assets/Fonts/courier/Courier Prime.ttf" id="3_y1uox"]
+[ext_resource type="StyleBox" uid="uid://y0ma7w2necoa" path="res://Assets/Resources/UIElementUnfocusedStyleBox.tres" id="4_wytta"]
+[ext_resource type="StyleBox" uid="uid://cx2n56nqri8nf" path="res://Assets/Resources/UIElementPressedStyleBox.tres" id="5_wytta"]
+[ext_resource type="StyleBox" uid="uid://ctx3tyqglvtp6" path="res://Assets/Resources/DarkerStyleBoxFlat.tres" id="7_jigia"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3o2rq"]
+bg_color = Color(0.0220947, 0.0937729, 0.0824866, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ro602"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1uox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nhq6m"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.145098, 0.294118, 0.266667, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lqhxu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d8e1t"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6vr0t"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.305882, 0.572549, 0.52549, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8bty1"]
+bg_color = Color(0.0879361, 0.227973, 0.206507, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.146946, 0.295002, 0.265062, 1)
+
+[resource]
+BackgroundPanel/base_type = &"PanelContainer"
+BackgroundPanel/styles/panel = SubResource("StyleBoxFlat_3o2rq")
+Button/styles/disabled = SubResource("StyleBoxEmpty_ro602")
+Button/styles/focus = SubResource("StyleBoxEmpty_y1uox")
+Button/styles/hover = SubResource("StyleBoxFlat_nhq6m")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_lqhxu")
+Button/styles/normal = SubResource("StyleBoxEmpty_d8e1t")
+Button/styles/pressed = SubResource("StyleBoxFlat_6vr0t")
+CheckBox/styles/hover = ExtResource("3_d8e1t")
+CheckBox/styles/hover_pressed = ExtResource("5_wytta")
+CheckBox/styles/normal = ExtResource("4_wytta")
+CheckBox/styles/pressed = ExtResource("5_wytta")
+GridContainer/constants/h_separation = 8
+GridContainer/constants/v_separation = 8
+HeaderPanel/base_type = &"PanelContainer"
+HeaderPanel/styles/panel = SubResource("StyleBoxFlat_8bty1")
+LineEdit/styles/focus = ExtResource("3_d8e1t")
+LineEdit/styles/normal = ExtResource("4_wytta")
+MarginContainer/constants/margin_bottom = 8
+MarginContainer/constants/margin_left = 8
+MarginContainer/constants/margin_right = 8
+MarginContainer/constants/margin_top = 8
+PanelContainer/styles/panel = ExtResource("1_3o2rq")
+TabContainer/constants/side_margin = 12
+TabContainer/styles/panel = ExtResource("1_3o2rq")
+TabContainer/styles/tab_hovered = ExtResource("3_d8e1t")
+TabContainer/styles/tab_selected = ExtResource("5_wytta")
+TabContainer/styles/tab_unselected = ExtResource("4_wytta")
+TextButton/base_type = &"Button"
+TextButton/styles/hover = ExtResource("3_d8e1t")
+TextButton/styles/normal = ExtResource("4_wytta")
+TextButton/styles/pressed = ExtResource("5_wytta")
+TextEdit/fonts/font = ExtResource("3_y1uox")
+TextEdit/styles/focus = ExtResource("3_d8e1t")
+TextEdit/styles/normal = ExtResource("4_wytta")
+TooltipPanel/base_type = &"PanelContainer"
+TooltipPanel/styles/panel = ExtResource("7_jigia")

@@ -1,0 +1,242 @@
+[gd_scene load_steps=10 format=3 uid="uid://p8i8qdhvop7p"]
+
+[ext_resource type="Theme" uid="uid://b6aawj50rv877" path="res://Assets/Resources/UI_theme.tres" id="1_jmkr2"]
+[ext_resource type="Texture2D" uid="uid://bld26h2g62gn4" path="res://Assets/Icons/Locales.png" id="2_8bty1"]
+[ext_resource type="Script" uid="uid://bieujl4cmuwqg" path="res://Scripts/module_creator.gd" id="2_ek5cj"]
+[ext_resource type="Script" uid="uid://cfpepkbxsrjhi" path="res://Scripts/main_ring_button.gd" id="2_uofvk"]
+[ext_resource type="Texture2D" uid="uid://c4x8ij8jqafq0" path="res://Assets/Icons/Events.png" id="3_jmkr2"]
+[ext_resource type="Texture2D" uid="uid://cdodcpg46ubq8" path="res://Assets/Icons/People.png" id="4_ek5cj"]
+[ext_resource type="Texture2D" uid="uid://rsnru5slgucu" path="res://Assets/Icons/Items.png" id="5_6vr0t"]
+[ext_resource type="Texture2D" uid="uid://bjnj2khe6ss1k" path="res://Assets/Icons/save.png" id="7_6vr0t"]
+[ext_resource type="Texture2D" uid="uid://cco5kiklswlm3" path="res://Assets/Icons/spells.png" id="7_pt8p7"]
+
+[node name="Module Creator" type="Control" groups=["Module Creator"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jmkr2")
+script = ExtResource("2_ek5cj")
+
+[node name="BackgroundPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BackgroundPanel"
+
+[node name="HeaderPanel" type="PanelContainer" parent="."]
+z_index = 12
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 54.0
+size_flags_vertical = 0
+theme_type_variation = &"HeaderPanel"
+
+[node name="HeaderBar" type="HBoxContainer" parent="HeaderPanel"]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 1
+
+[node name="EventsButton" type="Button" parent="HeaderPanel/HeaderBar" node_paths=PackedStringArray("module_creator") groups=["Top Header Buttons"]]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+icon = ExtResource("3_jmkr2")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_uofvk")
+category = "Events"
+module_creator = NodePath("../../..")
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="HeaderPanel/HeaderBar/EventsButton"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 51.0
+offset_right = 20.0
+offset_bottom = 91.0
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HeaderPanel/HeaderBar/EventsButton/PanelContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DropDownMenu" type="VBoxContainer" parent="HeaderPanel/HeaderBar/EventsButton/PanelContainer/ScrollContainer"]
+layout_mode = 2
+
+[node name="LocalesButton" type="Button" parent="HeaderPanel/HeaderBar" node_paths=PackedStringArray("module_creator") groups=["Top Header Buttons"]]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+icon = ExtResource("2_8bty1")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_uofvk")
+category = "Locales"
+module_creator = NodePath("../../..")
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="HeaderPanel/HeaderBar/LocalesButton"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 51.0
+offset_right = 20.0
+offset_bottom = 91.0
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HeaderPanel/HeaderBar/LocalesButton/PanelContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DropDownMenu" type="VBoxContainer" parent="HeaderPanel/HeaderBar/LocalesButton/PanelContainer/ScrollContainer"]
+layout_mode = 2
+
+[node name="PeopleButton" type="Button" parent="HeaderPanel/HeaderBar" node_paths=PackedStringArray("module_creator") groups=["Top Header Buttons"]]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+icon = ExtResource("4_ek5cj")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_uofvk")
+category = "People"
+module_creator = NodePath("../../..")
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="HeaderPanel/HeaderBar/PeopleButton"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 51.0
+offset_right = 20.0
+offset_bottom = 91.0
+grow_horizontal = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HeaderPanel/HeaderBar/PeopleButton/PanelContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DropDownMenu" type="VBoxContainer" parent="HeaderPanel/HeaderBar/PeopleButton/PanelContainer/ScrollContainer"]
+layout_mode = 2
+
+[node name="ItemsButton" type="Button" parent="HeaderPanel/HeaderBar" node_paths=PackedStringArray("module_creator") groups=["Top Header Buttons"]]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+icon = ExtResource("5_6vr0t")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_uofvk")
+category = "Items"
+module_creator = NodePath("../../..")
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="HeaderPanel/HeaderBar/ItemsButton"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 51.0
+offset_right = 20.0
+offset_bottom = 91.0
+grow_horizontal = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HeaderPanel/HeaderBar/ItemsButton/PanelContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DropDownMenu" type="VBoxContainer" parent="HeaderPanel/HeaderBar/ItemsButton/PanelContainer/ScrollContainer"]
+layout_mode = 2
+
+[node name="SpellsButton" type="Button" parent="HeaderPanel/HeaderBar" node_paths=PackedStringArray("module_creator") groups=["Top Header Buttons"]]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+icon = ExtResource("7_pt8p7")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_uofvk")
+category = "Spells"
+module_creator = NodePath("../../..")
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="HeaderPanel/HeaderBar/SpellsButton"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 51.0
+offset_right = 20.0
+offset_bottom = 91.0
+grow_horizontal = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HeaderPanel/HeaderBar/SpellsButton/PanelContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DropDownMenu" type="VBoxContainer" parent="HeaderPanel/HeaderBar/SpellsButton/PanelContainer/ScrollContainer"]
+layout_mode = 2
+
+[node name="Save" type="Button" parent="HeaderPanel"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+icon = ExtResource("7_6vr0t")
+icon_alignment = 1
+
+[node name="FileSearch" type="LineEdit" parent="HeaderPanel"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("1_jmkr2")
+placeholder_text = "Search..."
+clear_button_enabled = true
+
+[node name="FileSearchDropMenu" type="VBoxContainer" parent="HeaderPanel/FileSearch"]
+visible = false
+layout_mode = 0
+offset_top = 53.0
+offset_right = 40.0
+offset_bottom = 93.0
+
+[node name="TooltipContainer" type="PanelContainer" parent="."]
+visible = false
+z_index = 40
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"TooltipPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="TooltipContainer"]
+layout_mode = 2
+
+[node name="TooltipLabel" type="RichTextLabel" parent="TooltipContainer/MarginContainer"]
+layout_mode = 2
+bbcode_enabled = true
+
+[connection signal="pressed" from="HeaderPanel/Save" to="." method="_on_save_pressed"]
+[connection signal="focus_exited" from="HeaderPanel/FileSearch" to="." method="_on_file_search_focus_exited"]
+[connection signal="text_changed" from="HeaderPanel/FileSearch" to="." method="_on_file_search_text_changed"]
