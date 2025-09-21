@@ -10,8 +10,7 @@ var module_name = "Debug"
 func open_file(file: File, menu: CommonMenu = null):
 	if !menu:
 		menu = common_menu_scene.instantiate()
-		add_child(menu)
-		move_child(menu,1)
+		find_child("MainArea").add_child(menu)
 		
 	menu.create_tab(file)
 
