@@ -4,7 +4,7 @@ class_name ModuleCreator
 var files = []
 var default_categories = ["Events","Locales","People","Items","Spells"]
 var custom_categories = []
-var module_name = "Debug"
+var module_name = "Cult of Mi-Go"
 
 @onready var common_menu_scene = preload("res://Scenes/Instanced Scenes/common_menu.tscn")
 func open_file(file: File, menu: CommonMenu = null):
