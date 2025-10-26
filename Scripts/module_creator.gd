@@ -1,12 +1,17 @@
 extends Control
 class_name ModuleCreator
 
+@export var autosaveDelay = 180
+
 var files = []
 var default_categories = ["Events","Locales","People","Items","Spells"]
 var custom_categories = []
 var module_name = "Cult of Mi-Go"
 
 @onready var common_menu_scene = preload("res://Scenes/Instanced Scenes/common_menu.tscn")
+
+var _time_since_save = 0
+
 func open_file(file: File, menu: CommonMenu = null):
 	if !menu:
 		menu = common_menu_scene.instantiate()
@@ -43,6 +48,7 @@ func search_for_files(search_string: String) -> Array:
 	return found_files
 
 func save():
+	_time_since_save = 0
 	var save_dict = {
 		"module_name": module_name,
 		"files": {},
@@ -66,6 +72,12 @@ func save():
 
 func _ready() -> void:
 	add_to_group("Module Creator")
+
+
+func _process(delta):
+	_time_since_save += delta
+	if _time_since_save >= autosaveDelay:
+		save()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("save"):
